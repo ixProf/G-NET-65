@@ -12,5 +12,6 @@ namespace Session01LinqG01.Helper
         {
             return string.Compare(x, y, StringComparison.OrdinalIgnoreCase);
         }
+
     }
 }
