@@ -1,12 +1,12 @@
 ﻿// See https://aka.ms/new-console-template for more information
-
+using System;
 using System.Globalization;
 
 //Q1();
 //Q2();
 //Q2_P2();
-Q3();
-
+//Q3();
+Q4();
 #region  Enum
 static void Q1()
 {
@@ -190,6 +190,86 @@ static void CalculateCircle(double radius, out double area, out double circumfer
 }
 
 #endregion
+
+#region  Q4
+
+static void Q4()
+{
+    int[] scores = new int[5];
+
+    for (int i = 0; i < scores.Length; i++)
+    {
+        Console.Write($"Enter score for Student {i + 1}: ");
+        scores[i] = int.Parse(Console.ReadLine());
+    }
+
+    Console.WriteLine("\nStudent Grades:");
+
+    for (int i = 0; i < scores.Length; i++)
+    {
+        Grade grade = GetGrade(scores[i]);
+        Console.WriteLine($"Student {i + 1}: Score = {scores[i]}, Grade = {grade}");
+    }
+
+    double average = CalculateAverage(scores);
+
+    GetMinMax(scores, out int min, out int max);
+
+    Console.WriteLine($"\nClass Average = {average}");
+    Console.WriteLine($"Minimum Score = {min}");
+    Console.WriteLine($"Maximum Score = {max}");
+}
+
+static Grade GetGrade(int score)
+{
+    if (score >= 90)
+        return Grade.A;
+    else if (score >= 80)
+        return Grade.B;
+    else if (score >= 70)
+        return Grade.C;
+    else if (score >= 60)
+        return Grade.D;
+    else
+        return Grade.F;
+}
+
+static double CalculateAverage(int[] scores)
+{
+    int sum = 0;
+
+    for (int i = 0; i < scores.Length; i++)
+    {
+        sum += scores[i];
+    }
+
+    return (double)sum / scores.Length;
+}
+static void GetMinMax(int[] scores, out int min, out int max)
+{
+    min = scores[0];
+    max = scores[0];
+
+    for (int i = 1; i < scores.Length; i++)
+    {
+        if (scores[i] < min)
+            min = scores[i];
+
+        if (scores[i] > max)
+            max = scores[i];
+    }
+}
+
+#endregion
+
+enum Grade
+{
+    A,
+    B,
+    C,
+    D,
+    F
+}
 public enum DayOfWeek
 {
     Saturday,
@@ -200,3 +280,4 @@ public enum DayOfWeek
     Thursday,
     Friday,
 }
+
