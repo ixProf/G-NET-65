@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment-OOP-3", "Assignment-OOP-3\Assignment-OOP-3.csproj", "{0377AAC1-7C8A-402D-BE65-75C63BE1AB2E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment-OOP-3-Theortical", "Assignment-OOP-3-Theortical\Assignment-OOP-3-Theortical.csproj", "{C5484AFB-A074-49AF-B48D-6B29E8D74E92}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{0377AAC1-7C8A-402D-BE65-75C63BE1AB2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0377AAC1-7C8A-402D-BE65-75C63BE1AB2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0377AAC1-7C8A-402D-BE65-75C63BE1AB2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5484AFB-A074-49AF-B48D-6B29E8D74E92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5484AFB-A074-49AF-B48D-6B29E8D74E92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5484AFB-A074-49AF-B48D-6B29E8D74E92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5484AFB-A074-49AF-B48D-6B29E8D74E92}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
