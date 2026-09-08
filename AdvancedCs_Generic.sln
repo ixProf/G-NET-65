@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedCs_Generic", "AdvancedCs_Generic\AdvancedCs_Generic.csproj", "{3A4315BF-ECB0-4AD9-BC2C-020967473F18}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AdvancedCs_Generic2", "AdvancedCs_Generic2", "{D1526564-4E0F-48F6-835F-7EEFF1730183}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdvancedCs_2", "AdvancedCs_2\AdvancedCs_2.csproj", "{345B1F87-F56F-445B-9510-4C9032AC8EC5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,12 @@ Global
 		{3A4315BF-ECB0-4AD9-BC2C-020967473F18}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A4315BF-ECB0-4AD9-BC2C-020967473F18}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3A4315BF-ECB0-4AD9-BC2C-020967473F18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{345B1F87-F56F-445B-9510-4C9032AC8EC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{345B1F87-F56F-445B-9510-4C9032AC8EC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{345B1F87-F56F-445B-9510-4C9032AC8EC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{345B1F87-F56F-445B-9510-4C9032AC8EC5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{345B1F87-F56F-445B-9510-4C9032AC8EC5} = {D1526564-4E0F-48F6-835F-7EEFF1730183}
 	EndGlobalSection
 EndGlobal
