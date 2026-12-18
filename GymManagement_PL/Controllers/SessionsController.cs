@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagement_PL.Controllers;
 
-[AutoValidateAntiforgeryToken]
 public class SessionsController(ISessionService service) : Controller
 {
     private const string Folder = "~/Views/Session/";
@@ -17,15 +16,20 @@ public class SessionsController(ISessionService service) : Controller
     [HttpGet]
     public async Task<IActionResult> Details(int id, CancellationToken ct)
     {
-        var session = await service.GetByIdAsync(id, ct);
-        return session is null ? NotFound() : View(Folder + "Details.cshtml", session);
+        var result = await service.GetByIdAsync(id, ct);
+        return result.IsFailure ? NotFound() : View(Folder + "Details.cshtml", result.Value);
     }
 
     [HttpGet]
     public async Task<IActionResult> Create(CancellationToken ct)
     {
         await LoadChoicesAsync(true, ct);
-        return View(Folder + "Create.cshtml", new CreateSessionViewModel());
+        var now = DateTime.UtcNow;
+        return View(Folder + "Create.cshtml", new CreateSessionViewModel
+        {
+            StartDate = TimeZoneInfo.ConvertTimeFromUtc(now, SessionViewModel.GymTimeZone),
+            EndDate = TimeZoneInfo.ConvertTimeFromUtc(now.AddHours(1), SessionViewModel.GymTimeZone)
+        });
     }
 
     private async Task LoadChoicesAsync(bool includeCategories, CancellationToken ct)
@@ -35,45 +39,52 @@ public class SessionsController(ISessionService service) : Controller
             ViewBag.Categories = new SelectList(await service.GetCategoriesAsync(ct), "Key", "Value");
     }
 
-    [HttpPost]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateSessionViewModel model, CancellationToken ct)
     {
         if (ModelState.IsValid)
         {
-            var error = await service.CreateAsync(model, ct);
-            if (error is null)
+            var result = await service.CreateAsync(model, ct);
+            if (result.IsSuccess)
                 return Success("Session created.");
-            ModelState.AddModelError("", error);
+            ModelState.AddModelError(string.Empty, result.Error!);
         }
         await LoadChoicesAsync(true, ct);
         return View(Folder + "Create.cshtml", model);
     }
 
     [HttpGet]
-    public async Task<IActionResult> Edit(int id, CancellationToken ct)
+    public async Task<IActionResult> Edit([FromRoute] int id, CancellationToken ct)
     {
-        var session = await service.GetForEditAsync(id, ct);
-        if (session is null)
+        var result = await service.GetForEditAsync(id, ct);
+        if (result.IsFailure)
             return NotFound();
 
         await LoadChoicesAsync(false, ct);
-        return View(Folder + "Edit.cshtml", session);
+        return View(Folder + "Edit.cshtml", result.Value);
     }
 
-    [HttpPost]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit([FromRoute] int id, UpdateSessionViewModel model, CancellationToken ct)
     {
-        var session = await service.GetForEditAsync(id, ct);
-        if (session is null)
+        if (id <= 0)
             return NotFound();
 
         if (ModelState.IsValid)
         {
-            var error = await service.UpdateAsync(id, model, ct);
-            if (error is null)
+            var result = await service.UpdateAsync(id, model, ct);
+            if (result.IsNotFound)
+                return NotFound();
+            if (result.IsSuccess)
                 return Success("Session updated.");
-            ModelState.AddModelError("", error);
+
+            ModelState.AddModelError(string.Empty, result.Error!);
         }
+        else if ((await service.GetForEditAsync(id, ct)).IsNotFound)
+        {
+            return NotFound();
+        }
+
         await LoadChoicesAsync(false, ct);
         return View(Folder + "Edit.cshtml", model);
     }
@@ -81,18 +92,18 @@ public class SessionsController(ISessionService service) : Controller
     [HttpGet]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
-        var session = await service.GetByIdAsync(id, ct);
-        return session is null ? NotFound() : View(Folder + "Delete.cshtml", session);
+        var result = await service.GetByIdAsync(id, ct);
+        return result.IsFailure ? NotFound() : View(Folder + "Delete.cshtml", result.Value);
     }
 
-    [HttpPost]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
     {
-        var error = await service.DeleteAsync(id, ct);
-        if (error is null)
+        var result = await service.DeleteAsync(id, ct);
+        if (result.IsSuccess)
             return Success("Session deleted.");
 
-        TempData["ErrorMessage"] = error;
+        TempData["ErrorMessage"] = result.Error;
         return RedirectToAction(nameof(Index));
     }
 

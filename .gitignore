@@ -1,5 +1,46 @@
-bin/
-obj/
+# .NET build and publish output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+
+# NuGet packages
 /packages/
-riderModule.iml
-/_ReSharper.Caches/
+*.nupkg
+*.snupkg
+
+# Rider, ReSharper and Visual Studio
+.idea/
+*.iml
+_ReSharper.Caches/
+*.DotSettings.user
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Test results, coverage and logs
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.cobertura.xml
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pubxml.user
+*.pfx
+*.p12
+/.aws/
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*~

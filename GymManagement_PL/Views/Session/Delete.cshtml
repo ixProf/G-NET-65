@@ -19,9 +19,9 @@
                         <strong><i class="bi bi-info-circle me-2"></i>Warning:</strong>
                         This action cannot be undone. Future sessions and sessions with bookings cannot be deleted.
                     </div>
-                    <p class="text-muted mb-4">Are you sure you want to delete @Model.CategoryName on @Model.DateDisplay (@Model.TimeRangeDisplay)?</p>
+                    <p class="text-muted mb-4">Are you sure you want to delete @Model.CategoryName with @Model.TrainerName on @Model.DateDisplay (@Model.TimeRangeDisplay)?</p>
 
-                    <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+                    <form asp-controller="Sessions" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
                         <div class="d-flex justify-content-between gap-3">
                             <a asp-action="Index" class="btn btn-outline flex-fill">
                                 <i class="bi bi-x-lg me-1"></i>Cancel
