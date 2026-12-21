@@ -1,3 +1,5 @@
+using ECommerce.Application.AppServices.Contracts;
+using ECommerce.Application.AppServices.Services;
 using ECommerce.Application.Contracts;
 using ECommerce.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,8 +11,10 @@ public static class ApplicationServiceRegesteration
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegesteration).Assembly);
-        return services;
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IBasketService, BasketService>();
+        return services;
+
         
     }
 }
