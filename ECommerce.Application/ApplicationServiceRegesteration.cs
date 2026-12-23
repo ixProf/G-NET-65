@@ -13,6 +13,7 @@ public static class ApplicationServiceRegesteration
         services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegesteration).Assembly);
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IBasketService, BasketService>();
+        services.AddScoped<ICacheService, CacheService>();
         return services;
 
         

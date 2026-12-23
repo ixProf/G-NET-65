@@ -1,4 +1,5 @@
 using ECommerce.Domain.Entities.Contracts;
+using ECommerce.Infrastructure.data;
 using ECommerce.Infrastructure.DataSeeding;
 using ECommerce.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -15,9 +16,14 @@ public static class InfrastructureServiceRegisteration
     {
         services.AddDbContext<StoreDbContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
+                .UseSnakeCaseNamingConvention()
+        );
+         services.AddDbContext<StoreIdentityDbContext>(options =>
+            options.UseNpgsql(configuration.GetConnectionString("IdentityConnection"))
                 .UseSnakeCaseNamingConvention());
 
-        services.AddScoped<IDataSeeder, CatalogDataSeeder>();
+        services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
+        services.AddKeyedScoped<IDataSeeder, IdentityDataSeeder>("Identity");
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
         services.AddScoped<IBasketRepository, BasketRepository>();
@@ -29,6 +35,7 @@ public static class InfrastructureServiceRegisteration
 
             return ConnectionMultiplexer.Connect(redisConnectionString);
         });
+        services.AddScoped<ICacheRepository,CacheRepository>();
         return services;
     }
 }

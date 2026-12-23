@@ -1,3 +1,4 @@
+using ECommerce.API.Attributes;
 using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Products;
@@ -18,6 +19,7 @@ public class ProductsController : ApiBaseController
 
     // Get All Products
     [HttpGet]
+    [RedisCache(90)]
     public async Task<ActionResult<PaginatedResult<ProductDto>>> GetProductsAsync([FromQuery] ProductQueryParameters parameters, CancellationToken ct = default)
     {
         var result = await _productService.GetAllProductsAsync(parameters, ct);
