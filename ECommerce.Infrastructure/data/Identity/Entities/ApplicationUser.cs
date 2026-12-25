@@ -10,5 +10,8 @@ namespace ECommerce.Infrastructure.data.Identity.Entities
     {
         public string? FirstName { get; set; } = default!;
         public string? LastName { get; set; } = default!;
+        public string DisplayName {get; set;} = default!;
+
+        public Address UserAddress {get; set;}
     }
 }

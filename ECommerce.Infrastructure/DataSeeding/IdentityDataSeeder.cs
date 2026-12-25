@@ -55,6 +55,7 @@ namespace ECommerce.Infrastructure.DataSeeding
                 {
                     var adminUser = new ApplicationUser
                     {
+                        DisplayName = "Nada Soliman",
                         UserName = "nadasoliman",
                         PhoneNumber = "01125519191",
                         Email = "nadasoliman@example.com",

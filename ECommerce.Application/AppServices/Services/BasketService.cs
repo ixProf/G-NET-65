@@ -4,8 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
 using ECommerce.Application.AppServices.Contracts;
-using ECommerce.Application.AppServices.Contracts.Baskets;
 using ECommerce.Application.Common;
+using ECommerce.Application.DTOs.Baskets;
 using ECommerce.Domain.Entities.Baskets;
 using ECommerce.Domain.Entities.Contracts;
 

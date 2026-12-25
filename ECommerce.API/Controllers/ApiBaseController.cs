@@ -64,5 +64,14 @@ namespace ECommerce.API.Controllers
             
         }
        
+       protected string GetEmailFromToken()
+        {
+            var emailClaim = User.Claims.FirstOrDefault(c => c.Type == "email")?.Value;
+            if (emailClaim == null)
+            {
+                throw new UnauthorizedAccessException("Email claim not found in the token.");
+            }
+            return emailClaim;
+        }
     }
 }

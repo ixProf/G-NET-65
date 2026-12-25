@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ECommerce.Application.AppServices.Contracts.Baskets;
 using ECommerce.Application.Common;
+using ECommerce.Application.DTOs.Baskets;
 
 namespace ECommerce.Application.AppServices.Contracts
 {

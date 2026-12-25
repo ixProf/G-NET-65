@@ -2,6 +2,7 @@ using ECommerce.API.Attributes;
 using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Products;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.API.Controllers;
@@ -30,6 +31,7 @@ public class ProductsController : ApiBaseController
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [Authorize]
     public async Task<ActionResult<ProductDto>> GetProductByIdAsync(int id, CancellationToken ct = default)
     {
         return ToActionResult(await _productService.GetProductByIdAsync(id, ct));

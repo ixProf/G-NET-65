@@ -14,6 +14,7 @@ public static class ApplicationServiceRegesteration
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IBasketService, BasketService>();
         services.AddScoped<ICacheService, CacheService>();
+        services.AddScoped<IAuthenticationService, AuthenticationService>();
         return services;
 
         
