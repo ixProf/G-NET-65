@@ -1,6 +1,7 @@
 using System.Text.Json;
 using ECommerce.Domain.Entities.Common;
 using ECommerce.Domain.Entities.Contracts;
+using ECommerce.Domain.Entities.Orders;
 using ECommerce.Domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -21,6 +22,8 @@ public class CatalogDataSeeder(StoreDbContext _dbContext, ILogger<CatalogDataSee
             await SeedIfEmptyAsync<Product, int>(seedRoot, "products.json", ct); 
             await SeedIfEmptyAsync<ProductType, int>(seedRoot, "types.json", ct); 
             await SeedIfEmptyAsync<ProductBrand, int>(seedRoot, "brands.json", ct); 
+            await SeedIfEmptyAsync<DeliveryMethod, int>(seedRoot, "delivery.json", ct);
+            
             
             var result = await _dbContext.SaveChangesAsync();
             if (result > 0)

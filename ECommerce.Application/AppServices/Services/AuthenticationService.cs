@@ -44,9 +44,9 @@ namespace ECommerce.Application.AppServices.Services
             
         }
 
-        public Task<Result<AddressDto>> GetUserAddressAsync(string email, CancellationToken ct = default)
+        public async Task<Result<AddressDto>> GetUserAddressAsync(string email, CancellationToken ct = default)
         {
-            return _identityService.GetUserAddressByEmailAsync(email, ct);
+            return await _identityService.GetUserAddressByEmailAsync(email, ct);
         }
     
         public async Task<Result<UserDto>> LoginAsync(LoginDto loginDto, CancellationToken ct = default)
